@@ -1,0 +1,8 @@
+{
+  "uuid": "caretta@eshfield.github.io",
+  "name": "Caretta",
+  "url": "https://github.com/eshfield/caretta",
+  "description": "Shows the active keyboard layout next to the text caret",
+  "shell-version": ["50"],
+  "version-name": "1.2"
+}
