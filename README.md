@@ -42,9 +42,28 @@ GTK_IM_MODULE=ibus tilix --new-process
 <details>
 <summary>Make this permanent</summary>
 
-1. Copy `sublime_text.desktop` or `com.gexperts.Tilix.desktop` from `/usr/share/applications/` to `~/.local/share/applications/` if you don’t already have a local copy.
-2. In the local copy, prefix each `Exec=` command with `/usr/bin/env GTK_IM_MODULE=ibus`. For example, `Exec=tilix` becomes `Exec=/usr/bin/env GTK_IM_MODULE=ibus tilix`. Keep the original command and arguments, including those for **New Window** and **New File**.
-3. For Tilix, set `DBusActivatable=false` under `[Desktop Entry]`. If a keyboard shortcut launches Tilix directly, set its command to `/usr/bin/env GTK_IM_MODULE=ibus tilix`.
+Copy the app’s `.desktop` file from `/usr/share/applications/` to `~/.local/share/applications/` if you don’t already have a local copy. Edit only the local copy.
+
+**Sublime Text** — `sublime_text.desktop`
+
+Replace the `Exec=` line in each of the three existing sections. Leave all other settings unchanged.
+
+```ini
+[Desktop Entry]
+Exec=/usr/bin/env GTK_IM_MODULE=ibus /opt/sublime_text/sublime_text %F
+
+[Desktop Action new-window]
+Exec=/usr/bin/env GTK_IM_MODULE=ibus /opt/sublime_text/sublime_text --launch-or-new-window
+
+[Desktop Action new-file]
+Exec=/usr/bin/env GTK_IM_MODULE=ibus /opt/sublime_text/sublime_text --command new_file
+```
+
+**Tilix** — `com.gexperts.Tilix.desktop`
+
+Set `DBusActivatable=false` under `[Desktop Entry]`. Replace `Exec=tilix` with `Exec=/usr/bin/env GTK_IM_MODULE=ibus tilix` throughout the file, keeping any existing arguments.
+
+If a keyboard shortcut launches Tilix directly, set its command to `/usr/bin/env GTK_IM_MODULE=ibus tilix`.
 
 The change takes effect the next time the app starts a new process.
 
@@ -56,4 +75,4 @@ Caretta relies on apps to report the caret position. [extension.js](extension.js
 
 ## Compatibility
 
-Tested on **Ubuntu 26.04 LTS** with **GNOME Shell 50**.
+Caretta targets **GNOME Shell 46–50** and has been tested on **Ubuntu 26.04 LTS** (GNOME Shell 50). Support for GNOME Shell 46–49, including **Ubuntu 24.04 LTS**, is experimental.

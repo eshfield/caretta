@@ -52,9 +52,10 @@ export class IBusCaretProvider {
         if (this._callbacks.isCursorReset(rect))
             return this._callbacks.onReset(this);
 
-        const stageRect = window.protocol_to_stage_rect(
-            new Mtk.Rectangle(rect),
-        );
+        // Mutter 46 has no protocol-to-stage conversion API.
+        const stageRect = typeof window.protocol_to_stage_rect === 'function'
+            ? window.protocol_to_stage_rect(new Mtk.Rectangle(rect))
+            : rect;
 
         if (options?.relative)
             return this._updateRelativeCaret(window, stageRect);

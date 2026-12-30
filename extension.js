@@ -1,4 +1,5 @@
 import Gio from 'gi://Gio';
+import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -36,6 +37,21 @@ function isCaretInsideFrame(x, y, height, frame) {
         x < frame.x + frame.width &&
         y + height > frame.y &&
         y < frame.y + frame.height;
+}
+
+function findMonitorForPoint(x, y) {
+    const layout = Main.layoutManager;
+    if (typeof layout.findMonitorForPoint === 'function')
+        return layout.findMonitorForPoint(x, y);
+
+    // GNOME Shell 46–48
+    const point = new Mtk.Rectangle({
+        x: Math.floor(x),
+        y: Math.floor(y),
+        width: 1,
+        height: 1,
+    });
+    return layout.monitors[global.display.get_monitor_index_for_rect(point)];
 }
 
 export default class Caretta extends Extension {
@@ -196,7 +212,7 @@ export default class Caretta extends Extension {
 
     _positionIndicator() {
         const {x, y, height: caretHeight} = this._caret;
-        const monitor = Main.layoutManager.findMonitorForPoint(x, y);
+        const monitor = findMonitorForPoint(x, y);
 
         if (!monitor)
             return this._hideIndicator();
