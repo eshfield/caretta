@@ -8,8 +8,6 @@ Caretta is a GNOME Shell extension that shows the active keyboard layout next to
 
 ## Installation
 
-Tested on GNOME Shell 50 with Wayland.
-
 ```sh
 git clone https://github.com/eshfield/caretta.git
 cd caretta
@@ -55,3 +53,7 @@ The change takes effect the next time the app starts a new process.
 ## How it works
 
 Caretta relies on apps to report the caret position. [extension.js](extension.js) gives priority to [native Wayland input](wayland.js) and uses [IBus](ibus.js) as a fallback, even in a Wayland session.
+
+## Compatibility
+
+Tested on **Ubuntu 26.04 LTS** with **GNOME Shell 50**.
